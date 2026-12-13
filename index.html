@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merry Christmas — Interactive Midnight Wonderland</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-sky': '#070D1F',
+        'icy-white': '#F2F7FF',
+        'champagne-gold': '#EDC062',
+        'warm-amber': '#E59838',
+        'christmas-red': '#B8232E',
+        'emerald-pine': '#19543E',
+        'dark-primary': '#EDC062',
+        'dark-on-primary': '#261900',
+        'dark-primary-container': '#5C4300',
+        'dark-on-primary-container': '#FFEFD5',
+        'dark-secondary': '#BBC5EE',
+        'dark-on-secondary': '#0F1A3A',
+        'dark-secondary-container': '#252F50',
+        'dark-on-secondary-container': '#EFF0FF',
+        'dark-tertiary': '#B8232E',
+        'dark-on-tertiary': '#FFFFFF',
+        'dark-tertiary-container': '#68000F',
+        'dark-on-tertiary-container': '#FFDAD8',
+        'dark-surface': '#070D1F',
+        'dark-surface-dim': '#050916',
+        'dark-surface-bright': '#162447',
+        'dark-surface-container-lowest': '#040814',
+        'dark-surface-container-low': '#0B1636',
+        'dark-surface-container': '#111F46',
+        'dark-surface-container-high': '#182957',
+        'dark-surface-container-highest': '#203468',
+        'dark-on-surface': '#F2F7FF',
+        'dark-on-surface-variant': '#C8D3EC',
+        'dark-outline': '#7A89B0',
+        'dark-outline-variant': '#2C3B66',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '80px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '56px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '450ms',
+        'surface-exit': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Cinematic typography glow */
+    .hero-gold-glow {
+      text-shadow: 0 0 36px rgba(237, 192, 98, 0.55), 0 0 12px rgba(229, 152, 56, 0.4), 0 4px 18px rgba(4, 8, 20, 0.9);
+    }
+    .hero-wish-shadow {
+      text-shadow: 0 2px 16px rgba(4, 8, 20, 0.95), 0 0 24px rgba(7, 13, 31, 0.85);
+    }
+
+    /* Fairy lights twinkle */
+    @keyframes twinkle-a {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 10px rgba(237, 192, 98, 0.95)); }
+      50% { opacity: 0.42; filter: drop-shadow(0 0 3px rgba(237, 192, 98, 0.35)); }
+    }
+    @keyframes twinkle-b {
+      0%, 100% { opacity: 0.5; filter: drop-shadow(0 0 4px rgba(229, 152, 56, 0.4)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 222, 161, 1)); }
+    }
+    .bulb-a { animation: twinkle-a 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .bulb-b { animation: twinkle-b 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+    /* Santa's sleigh flight across the moonlit sky */
+    @keyframes sleigh-glide {
+      0% { transform: translateX(-260px) translateY(16px) scale(0.92); opacity: 0; }
+      10% { opacity: 0.92; }
+      50% { transform: translateX(48vw) translateY(-14px) scale(1); opacity: 0.98; }
+      90% { opacity: 0.9; }
+      100% { transform: translateX(112vw) translateY(-28px) scale(0.9); opacity: 0; }
+    }
+    .sleigh-flight {
+      animation: sleigh-glide 24s linear infinite;
+    }
+
+    /* Interactive Gift Box gentle float & lid reveal */
+    @keyframes gift-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .gift-idle {
+      animation: gift-float 4s ease-in-out infinite;
+    }
+    .gift-lid {
+      transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform-box: fill-box;
+      transform-origin: left bottom;
+    }
+    .gift-opened .gift-lid {
+      transform: translateY(-16px) rotate(-24deg);
+    }
+    .gift-glow-beam {
+      opacity: 0;
+      transition: opacity 500ms ease-out;
+    }
+    .gift-opened .gift-glow-beam {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bulb-a, .bulb-b, .sleigh-flight, .gift-idle { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-champagne-gold selection:text-dark-on-primary overflow-hidden">
+
+  <!-- Full-Viewport Single-Screen Immersive Christmas Experience -->
+  <main class="relative min-h-[1024px] w-full overflow-hidden flex flex-col items-center justify-center px-page-margin py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Background Layer: Cinematic Midnight Winter Wonderland -->
+    <div class="absolute inset-0 z-0 pointer-events-none select-none">
+      <img src="christmas_wonderland_scene.jpeg" alt="Midnight winter wonderland with snow-covered Christmas tree, snowman, cozy cottages, Santa Claus, and wrapped presents under a moonlit sky" class="w-full h-full object-cover object-center">
+      <!-- Subtle central radial vignette to guarantee effortless text legibility without obscuring the framing scenery -->
+      <div class="absolute inset-0" style="background: radial-gradient(ellipse 56% 48% at 50% 42%, rgba(7, 13, 31, 0.62) 0%, rgba(7, 13, 31, 0.28) 60%, rgba(7, 13, 31, 0.12) 100%);"></div>
+    </div>
+
+    <!-- Sky Layer: Santa Claus & Reindeer Sleigh Flying Across the Moonlit Sky -->
+    <div class="absolute top-16 left-0 w-full pointer-events-none z-10 overflow-hidden h-28" aria-hidden="true">
+      <div class="sleigh-flight inline-flex items-center">
+        <svg width="220" height="64" viewBox="0 0 220 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Golden stardust trail -->
+          <path d="M4 42 Q35 46 62 38" stroke="#EDC062" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.65"></path>
+          <circle cx="14" cy="44" r="1.5" fill="#FFEFD5" opacity="0.8"></circle>
+          <circle cx="32" cy="40" r="1.2" fill="#EDC062" opacity="0.9"></circle>
+          <!-- Sleigh body -->
+          <path d="M58 40 C58 46, 66 50, 80 50 L102 50 C108 50, 112 45, 112 39 L106 39 C104 43, 98 44, 92 44 L76 44 C70 44, 66 41, 64 36 L58 40 Z" fill="#0B1636" stroke="#EDC062" stroke-width="1.4"></path>
+          <path d="M54 53 L114 53 C118 53, 121 50, 122 47" stroke="#EDC062" stroke-width="1.8" stroke-linecap="round"></path>
+          <!-- Santa silhouette in sleigh -->
+          <circle cx="80" cy="30" r="5" fill="#0B1636" stroke="#EDC062" stroke-width="1"></circle>
+          <path d="M73 41 C73 35, 87 35, 87 41 Z" fill="#B8232E"></path>
+          <!-- Reins -->
+          <path d="M98 38 Q128 36 196 31" stroke="#EDC062" stroke-width="0.9" opacity="0.75"></path>
+          <!-- Reindeer 1 (rear) -->
+          <g transform="translate(132, 22)">
+            <ellipse cx="14" cy="14" rx="9" ry="4.5" fill="#0B1636" stroke="#EDC062" stroke-width="1"></ellipse>
+            <path d="M21 12 L26 6 L29 7" stroke="#0B1636" stroke-width="3" stroke-linecap="round"></path>
+            <path d="M26 6 L24 1 M26 6 L29 2" stroke="#EDC062" stroke-width="1" stroke-linecap="round"></path>
+            <path d="M9 17 L4 24 M19 17 L24 23" stroke="#0B1636" stroke-width="2" stroke-linecap="round"></path>
+          </g>
+          <!-- Reindeer 2 (lead with Rudolph glow) -->
+          <g transform="translate(174, 18)">
+            <ellipse cx="14" cy="14" rx="9" ry="4.5" fill="#0B1636" stroke="#EDC062" stroke-width="1"></ellipse>
+            <path d="M21 12 L26 6 L29 7" stroke="#0B1636" stroke-width="3" stroke-linecap="round"></path>
+            <path d="M26 6 L24 1 M26 6 L29 2" stroke="#EDC062" stroke-width="1" stroke-linecap="round"></path>
+            <path d="M9 17 L4 24 M19 17 L24 23" stroke="#0B1636" stroke-width="2" stroke-linecap="round"></path>
+            <circle cx="30" cy="7" r="2" fill="#B8232E"></circle>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Top Layer: Warm Golden Fairy Lights Draped Across the Top -->
+    <div class="absolute top-0 left-0 right-0 z-20 pointer-events-none select-none" aria-hidden="true">
+      <svg class="w-full h-24" viewBox="0 0 1440 96" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,10 Q180,62 360,18 Q540,68 720,22 Q900,68 1080,18 Q1260,62 1440,10" stroke="#EDC062" stroke-opacity="0.45" stroke-width="1.5" fill="none"></path>
+        <!-- Twinkling Bulbs -->
+        <circle cx="90" cy="31" r="4.5" fill="#FFEFD5" class="bulb-a"></circle>
+        <circle cx="180" cy="40" r="5" fill="#EDC062" class="bulb-b"></circle>
+        <circle cx="270" cy="32" r="4.5" fill="#E59838" class="bulb-a"></circle>
+        <circle cx="360" cy="20" r="4" fill="#FFEFD5" class="bulb-b"></circle>
+        <circle cx="450" cy="38" r="5" fill="#EDC062" class="bulb-a"></circle>
+        <circle cx="540" cy="45" r="5.5" fill="#FFEFD5" class="bulb-b"></circle>
+        <circle cx="630" cy="36" r="4.5" fill="#E59838" class="bulb-a"></circle>
+        <circle cx="720" cy="24" r="4.5" fill="#EDC062" class="bulb-b"></circle>
+        <circle cx="810" cy="36" r="4.5" fill="#FFEFD5" class="bulb-a"></circle>
+        <circle cx="900" cy="45" r="5.5" fill="#EDC062" class="bulb-b"></circle>
+        <circle cx="990" cy="38" r="5" fill="#E59838" class="bulb-a"></circle>
+        <circle cx="1080" cy="20" r="4" fill="#FFEFD5" class="bulb-b"></circle>
+        <circle cx="1170" cy="32" r="4.5" fill="#EDC062" class="bulb-a"></circle>
+        <circle cx="1260" cy="40" r="5" fill="#FFEFD5" class="bulb-b"></circle>
+        <circle cx="1350" cy="31" r="4.5" fill="#E59838" class="bulb-a"></circle>
+      </svg>
+    </div>
+
+    <!-- Atmospheric Particle Canvas: Snowfall, Golden Particles, and Click Sparkle Bursts -->
+    <canvas id="winter-canvas" class="absolute inset-0 z-20 pointer-events-none w-full h-full" aria-hidden="true"></canvas>
+
+    <!-- Central Hero Greeting Composition -->
+    <section class="relative z-30 flex flex-col items-center text-center max-w-2xl mx-auto gap-gutter-lg -mt-gutter-xl">
+
+      <!-- COMPONENT: typography-display -->
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-champagne-gold hero-gold-glow text-balance">Merry Christmas</h1>
+
+      <!-- COMPONENT: typography-body -->
+      <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-icy-white hero-wish-shadow text-pretty max-w-prose">May the magic of Christmas fill your heart with love, your home with happiness, and your life with beautiful moments.</p>
+
+      <!-- Primary Interactive CTA -->
+      <div class="pt-gutter-sm flex flex-col items-center gap-gutter-lg">
+        <!-- COMPONENT: button-with-icon -->
+        <button id="unwrap-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-dark-primary text-dark-on-primary shadow-[0_0_32px_rgba(237,192,98,0.5)] hover:bg-warm-amber hover:shadow-[0_0_46px_rgba(237,192,98,0.85)] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold active:scale-95 transition-transform duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">featured_seasonal_and_gifts</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Unwrap Your Christmas Surprise</span>
+        </button>
+
+        <!-- Interactive Gift Box in the Snowy Clearing -->
+        <button id="gift-box-trigger" type="button" aria-label="Open interactive Christmas gift box" class="group relative flex flex-col items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne-gold rounded-lg p-gutter-xs cursor-pointer gift-idle">
+          <svg id="gift-svg" width="76" height="76" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_10px_18px_rgba(4,8,20,0.85)] transition-transform duration-state-change group-hover:scale-110">
+            <!-- Magical golden light beam when opened -->
+            <polygon class="gift-glow-beam" points="20,34 60,34 74,4 6,4" fill="url(#giftBeam)"></polygon>
+            <!-- Box Base -->
+            <rect x="16" y="34" width="48" height="36" rx="4" fill="#B8232E" stroke="#EDC062" stroke-width="1.5"></rect>
+            <!-- Vertical Gold Ribbon -->
+            <rect x="35" y="34" width="10" height="36" fill="#EDC062"></rect>
+            <!-- Gift Lid + Bow -->
+            <g class="gift-lid">
+              <rect x="12" y="24" width="56" height="12" rx="3" fill="#930019" stroke="#EDC062" stroke-width="1.5"></rect>
+              <rect x="35" y="24" width="10" height="12" fill="#EDC062"></rect>
+              <path d="M40 24 C32 14, 22 18, 28 24 Z" fill="#EDC062"></path>
+              <path d="M40 24 C48 14, 58 18, 52 24 Z" fill="#EDC062"></path>
+            </g>
+            <defs>
+              <linearGradient id="giftBeam" x1="40" y1="34" x2="40" y2="4" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EDC062" stop-opacity="0.85"></stop>
+                <stop offset="100%" stop-color="#FFEFD5" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Personalized Christmas Surprise Reveal Modal -->
+    <!-- COMPONENT: modal-standard -->
+    <dialog id="surprise-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-standard-01-title" aria-describedby="modal-standard-01-desc modal-standard-01-body" class="bg-dark-surface-container-low/95 backdrop-blur-xl text-dark-on-surface border border-champagne-gold/40 rounded-lg p-gutter-xl max-w-lg w-full shadow-[0_0_64px_rgba(237,192,98,0.28)] backdrop:bg-dark-surface-dim/75 backdrop:backdrop-blur-sm">
+      <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold" data-design-text-token="label-sm">Christmas Keepsake</span>
+          <h2 id="modal-standard-01-title" class="font-headline text-headline-lg-mobile text-champagne-gold mt-gutter-xs" data-design-text-token="headline-lg-mobile">
+            A Special Wish for <span id="recipient-display">You</span>
+          </h2>
+          <p id="modal-standard-01-desc" class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+            Personalize this enchanted midnight greeting or share its warmth.
+          </p>
+        </div>
+        <button id="modal-close-icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface hover:text-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne-gold transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+
+      <div id="modal-standard-01-body" class="flex flex-col gap-gutter-md mb-gutter-xl">
+        <div class="p-gutter-lg rounded-md bg-dark-surface-container/80 border border-champagne-gold/25">
+          <p id="personalized-blessing" class="font-body text-body-lg text-icy-white text-pretty">
+            Wishing you a season illuminated by quiet wonder, golden memories, and the warmth of everyone you hold dear.
+          </p>
+          <p id="sender-signature" class="font-headline text-body-md text-champagne-gold mt-gutter-sm italic" hidden>
+            — Warmest Christmas wishes
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Recipient Name</span>
+            <input id="recipient-input" type="text" placeholder="e.g. Clara" maxlength="32" class="w-full rounded-sm bg-dark-surface border border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-icy-white placeholder:text-dark-outline focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">From</span>
+            <input id="sender-input" type="text" placeholder="Your name" maxlength="32" class="w-full rounded-sm bg-dark-surface border border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-icy-white placeholder:text-dark-outline focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold">
+          </label>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-md">
+        <button id="modal-close-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Close</span>
+        </button>
+        <button id="sparkle-again-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary hover:bg-warm-amber transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Send Golden Sparkles</span>
+        </button>
+      </footer>
+    </dialog>
+
+  </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('winter-canvas');
+      const ctx = canvas.getContext('2d');
+      const unwrapBtn = document.getElementById('unwrap-btn');
+      const giftTrigger = document.getElementById('gift-box-trigger');
+      const giftSvg = document.getElementById('gift-svg');
+      const modal = document.getElementById('surprise-modal');
+      const closeIconBtn = document.getElementById('modal-close-icon');
+      const closeBtn = document.getElementById('modal-close-btn');
+      const sparkleAgainBtn = document.getElementById('sparkle-again-btn');
+      const recipientInput = document.getElementById('recipient-input');
+      const senderInput = document.getElementById('sender-input');
+      const recipientDisplay = document.getElementById('recipient-display');
+      const senderSignature = document.getElementById('sender-signature');
+
+      let width = 0;
+      let height = 0;
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Snowflakes & ambient golden bokeh particles
+      const snowflakes = Array.from({ length: 110 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.4 + 0.8,
+        speedY: Math.random() * 0.8 + 0.35,
+        drift: Math.random() * 0.6 - 0.3,
+        opacity: Math.random() * 0.55 + 0.3
+      }));
+
+      const goldenMotes = Array.from({ length: 28 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 1,
+        speedY: -(Math.random() * 0.35 + 0.15),
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      const bursts = [];
+
+      function spawnSparkleBurst(originX, originY, count) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 5.2 + 1.4;
+          bursts.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            life: 1,
+            decay: Math.random() * 0.018 + 0.012,
+            size: Math.random() * 3.2 + 1.4
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw snowflakes
+        for (const flake of snowflakes) {
+          flake.y += flake.speedY;
+          flake.x += flake.drift + Math.sin(flake.y * 0.015) * 0.25;
+          if (flake.y > height + 8) {
+            flake.y = -8;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x > width + 8) flake.x = -8;
+          if (flake.x < -8) flake.x = width + 8;
+
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(242, 247, 255, ${flake.opacity})`;
+          ctx.fill();
+        }
+
+        // Draw floating golden atmospheric motes
+        for (const mote of goldenMotes) {
+          mote.y += mote.speedY;
+          mote.phase += 0.03;
+          if (mote.y < -10) {
+            mote.y = height + 10;
+            mote.x = Math.random() * width;
+          }
+          const alpha = 0.25 + 0.35 * Math.sin(mote.phase);
+          ctx.beginPath();
+          ctx.arc(mote.x, mote.y, mote.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(237, 192, 98, ${Math.max(0.08, alpha)})`;
+          ctx.fill();
+        }
+
+        // Draw interactive golden sparkle bursts
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const p = bursts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            bursts.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 222, 161, ${p.life})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(animate);
+      }
+
+      function openSurprise(sourceEl) {
+        const rect = sourceEl.getBoundingClientRect();
+        spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 65);
+        giftSvg.classList.add('gift-opened');
+        setTimeout(() => {
+          if (!modal.open) {
+            modal.showModal();
+          }
+        }, 380);
+      }
+
+      unwrapBtn.addEventListener('click', () => openSurprise(unwrapBtn));
+      giftTrigger.addEventListener('click', () => openSurprise(giftTrigger));
+
+      function closeModal() {
+        modal.close();
+        giftSvg.classList.remove('gift-opened');
+      }
+
+      closeIconBtn.addEventListener('click', closeModal);
+      closeBtn.addEventListener('click', closeModal);
+      sparkleAgainBtn.addEventListener('click', () => {
+        spawnSparkleBurst(width / 2, height / 2, 90);
+      });
+
+      recipientInput.addEventListener('input', () => {
+        const val = recipientInput.value.trim();
+        recipientDisplay.textContent = val || 'You';
+      });
+
+      senderInput.addEventListener('input', () => {
+        const val = senderInput.value.trim();
+        if (val) {
+          senderSignature.textContent = `— Warmest Christmas wishes, ${val}`;
+          senderSignature.hidden = false;
+        } else {
+          senderSignature.hidden = true;
+        }
+      });
+    })();
+  </script>
+
+
+</body>
+</html>
